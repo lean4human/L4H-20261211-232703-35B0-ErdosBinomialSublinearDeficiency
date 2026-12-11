@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be integers with $1\\le k$ and $2k\\le n$.",
+      "id": "index-domain",
+      "lean_fragment": "∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n      ∀ n r : ℕ, 2 * k ≤ n → erdosBinomialHasDeficiency n k r →\n        (r : ℝ) ≤ c * (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binomial coefficient $\\binom{n}{k}$ has deficiency $r$, for a nonnegative integer $r$, if it is the product of exactly $k-r$ distinct primes, all strictly greater than $k$. The question ranges over the pairs for which this factorization exists.",
+      "id": "deficiency-definition",
+      "lean_fragment": "∃ primes : Finset ℕ,\n    (∀ p ∈ primes, Nat.Prime p ∧ k < p) ∧\n    primes.card + r = k ∧\n    primes.prod (fun p => p) = Nat.choose n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $c>0$, are there only finitely many pairs $(n,k)$ for which the deficiency of $\\binom{n}{k}$ is defined and exceeds $ck$?",
+      "id": "finite-exceptional-pairs",
+      "lean_fragment": "∀ c : ℝ, 0 < c →\n    ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n      ∀ n r : ℕ, 2 * k ≤ n → erdosBinomialHasDeficiency n k r →\n        (r : ℝ) ≤ c * (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is the deficiency $o(k)$ as $k\\to\\infty$, uniformly over all admissible $n$ for which it is defined? In threshold form, does every $c>0$ admit a $K$ such that every admissible pair with $k\\ge K$ and deficiency $r$ satisfies $r\\le ck$?",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ c : ℝ, 0 < c →\n    ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n      ∀ n r : ℕ, 2 * k ≤ n → erdosBinomialHasDeficiency n k r →\n        (r : ℝ) ≤ c * (k : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f42b3fb6d995ab670bd4c37f5c1af80185ab788",
+  "reading": {
+    "en": {
+      "contribution": "The target states the uniform version of the original question. For every positive real tolerance, it asks for one lower index threshold beyond which all defined deficiencies are at most that tolerance times the lower index.",
+      "credit": "Paul Erdős raises the proportional deficiency question in the cited 1985 paper and credits the definition of deficiency jointly to himself and John L. Selfridge. Erdős also outlines a bound by a fixed fraction of the lower index and states a conditional implication from his earlier conjecture on the least prime factor.",
+      "motivation": "When a binomial coefficient factors entirely into distinct primes larger than its lower index, one can ask how far the number of those primes falls short of the lower index. Erdős asks whether every fixed positive proportional shortfall occurs in only finitely many pairs of indices.",
+      "statement": "For every real $c>0$, are there only finitely many pairs $(n,k)$ for which the deficiency of $\\binom{n}{k}$ is defined and exceeds $ck$? Equivalently, is the deficiency $o(k)$ as $k\\to\\infty$, uniformly over all admissible $n$ for which it is defined? In threshold form, does every $c>0$ admit a $K$ such that every admissible pair with $k\\ge K$ and deficiency $r$ satisfies $r\\le ck$?",
+      "title": "Erdős’s question on sublinear deficiency of binomial coefficients"
+    },
+    "zh": {
+      "contribution": "形式化命题采用原问题的统一门槛表述。对每个正实数容许比例，取一个下标门槛，使达到门槛且亏损有定义的所有数对，其亏损至多为该比例乘以下标。",
+      "credit": "保罗·埃尔德什在所引一九八五年论文中提出亏损比例问题，并将亏损的定义归于自己与约翰·塞尔弗里奇。他还给出按下标固定比例估计亏损的论证提纲，并说明此前关于最小素因子的猜想如何有条件地推出所问结论。",
+      "motivation": "当二项式系数恰好分解成互不相同且都大于下标的素数时，可以比较这些素数的个数与下标。埃尔德什问，对每个固定的正比例，亏损超过该比例乘以下标的数对是否只有有限多个。",
+      "statement": "对每个实数 $c>0$，是否只有有限多个数对 $(n,k)$ 使得 $\\binom{n}{k}$ 的亏损有定义且严格大于 $ck$？等价地，当 $k\\to\\infty$ 时，亏损是否对所有满足假设且亏损有定义的 $n$ 一致为 $o(k)$？用门槛表述，即对每个 $c>0$，是否存在 $K$，使得每个满足假设、$k\\ge K$ 且亏损为 $r$ 的数对均有 $r\\le ck$？",
+      "title": "埃尔德什的二项式系数亏损次线性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-232703-35B0-ErdosBinomialSublinearDeficiency",
+  "review_scope": {
+    "boundary_cases": "The upper index may equal twice the lower index, and the lower index may equal the threshold. A deficiency of zero satisfies the non-strict bound. If a deficiency equals the tolerance times the lower index, the pair is outside the strict exceptional set.",
+    "correspondence": {
+      "conclusion": "The conclusion is the non-strict bound by the real tolerance times the lower index, simultaneously for all admissible pairs beyond the selected lower index threshold. Its strict complement gives the exceptional pairs in the source.",
+      "correspondence": "The source states that each fixed lower index allows only finitely many positive deficiencies. A threshold leaves only finitely many smaller lower indices, each contributing finitely many exceptions. In the opposite direction a finite set of pairs has bounded lower indices, so one plus their maximum is sufficient when it is nonempty.",
+      "definitions": "The deficiency definition on printed page 358 requires the entire binomial coefficient to equal a product of distinct primes above the lower index. A natural number finite set encodes distinctness, and the sum of its cardinality and the deficiency equals the lower index.",
+      "hypotheses": "The binomial coefficient discussion starts on printed page 357 with upper index at least twice the positive lower index. The frozen target restricts to that range and requires the exact prime product before imposing a bound.",
+      "reviewer": "site-review-SezVRmEynM4FwfNs0yqkHDhmhhIUaUFb0zzNyvgMp70",
+      "scope": "The target represents the proportional deficiency question in the second half of the paragraph. The paragraph separately asks about finiteness of all positive deficiencies and gives a conditional implication from an earlier least-prime-factor growth conjecture.",
+      "source_statement": "In the second half of the deficiency paragraph on printed page 358, Erdős considers whether for some positive constant there could be infinitely many pairs whose deficiency strictly exceeds that constant times the lower index. The registered proposition affirms finite exceptions for every positive constant."
+    },
+    "dependencies": "The Lean file uses the Mathlib binomial coefficient, finite sets, natural number primality, and real arithmetic. The equivalence with finite exceptional pairs uses the fixed lower index finiteness observation stated in the source. The uniform bound has no least-prime-factor conjecture hypothesis.",
+    "domains": "The two index constraints make the integer indices natural numbers and the lower index positive. The deficiency is a natural number, and the comparison with the positive real tolerance is made in the real numbers after casting the deficiency and the lower index.",
+    "nonvacuity": "The example on printed page 358 with upper index forty-seven and lower index eleven has seven distinct prime factors above eleven and deficiency four. The number of factors also makes the deficiency unique for each admissible pair.",
+    "preparer": "site-publication-8f42b3fb6d995ab670bd4c37f5c1af80185ab788",
+    "reviewer": "site-review-SezVRmEynM4FwfNs0yqkHDhmhhIUaUFb0zzNyvgMp70",
+    "source_sha256": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f",
+    "target_digest": "e834fbf2520dd14853ddad2b7303c21875806875d1d3e17df22fe222a281bf66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 358, PDF page 6. In the paragraph beginning “Selfridge and I defined the deficiency”, the passage from “On the other hand we could” to the end of the paragraph.",
+    "path": "README.md",
+    "prior_credit": "Erdős credits the definition of deficiency to himself and John L. Selfridge. Erdős poses the proportional-deficiency question and outlines a bound by a fixed fraction of the lower index.",
+    "revision": "8f42b3fb6d995ab670bd4c37f5c1af80185ab788",
+    "sha256": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f"
+  },
+  "source_digest": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f",
+  "sources": {
+    "README.md": {
+      "sha256": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The binomial coefficient is a product of exactly `k - r` distinct primes above `k`. -/\ndef erdosBinomialHasDeficiency (n k r : ℕ) : Prop :=\n  ∃ primes : Finset ℕ,\n    (∀ p ∈ primes, Nat.Prime p ∧ k < p) ∧\n    primes.card + r = k ∧\n    primes.prod (fun p => p) = Nat.choose n k\n\n/-- Erdős's question on uniform sublinear deficiency. -/\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℝ, 0 < c →\n    ∃ K : ℕ, ∀ k : ℕ, K ≤ k → 0 < k →\n      ∀ n r : ℕ, 2 * k ≤ n → erdosBinomialHasDeficiency n k r →\n        (r : ℝ) ≤ c * (k : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "e834fbf2520dd14853ddad2b7303c21875806875d1d3e17df22fe222a281bf66"
+  },
+  "target_id": "proposition"
+}

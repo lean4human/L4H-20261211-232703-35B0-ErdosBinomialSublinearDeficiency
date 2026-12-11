@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The non-strict range includes the upper index equal to twice the lower index, and positivity includes the lower index one. When the lower index is zero, the paper’s prime-factor setting has no positive deficiency and Lean explicitly excludes it.",
+      "clause": "index-domain",
+      "conclusion": "Each pair in this range with a defined deficiency is eligible for the uniform bound when the lower index meets the threshold.",
+      "definitions": "The natural number binomial coefficient uses the upper index first and the lower index second, in the order shown in the source binomial symbol.",
+      "dependencies": "The index range comes from the surrounding binomial coefficient discussion and natural arithmetic. The condition on the lower index threshold belongs to the conclusion of the source question.",
+      "hypotheses": "Printed page 357 starts the binomial prime factor discussion with the upper index at least twice the lower index. Printed page 359 uses the same range to define the least eligible upper index. The manuscript and Lean require these inequalities and a positive lower index.",
+      "nonvacuity": "The example on printed page 358 has upper index forty-seven and lower index eleven, so its positive deficiency occurs within the registered index range.",
+      "quantifiers": "After choosing a threshold for the positive real tolerance, the target ranges over every natural lower index at or above that threshold and every natural upper index satisfying the paper’s binomial range.",
+      "scope_and_credit": "The range is drawn from Paul Erdős’s binomial coefficient discussion on printed pages 357 to 359 and applies to the selected proportional deficiency question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deficiency zero is included when the number of prime factors equals the lower index. An empty set would have product one, which is excluded by the binomial index range with positive lower index.",
+      "clause": "deficiency-definition",
+      "conclusion": "The count of distinct large primes fixes the unique deficiency by prime factorization, and that deficiency is the quantity bounded in the target.",
+      "definitions": "A finite set encodes distinctness, its product is the entire binomial coefficient, and its cardinality plus the deficiency equals the lower index. The sum equality implements the exact number of factors without truncated subtraction.",
+      "dependencies": "Mathlib supplies the natural number binomial coefficient, primality, and the product and cardinality of a finite set. The correspondence uses ordinary uniqueness of prime factorization.",
+      "hypotheses": "The bound is conditional on this factorization existing. The exact product excludes small prime factors and repeated prime factors, even if the number of distinct large prime factors considered alone has the desired value.",
+      "nonvacuity": "The source’s binomial coefficient with indices forty-seven and eleven is the product of seven distinct primes above eleven, giving a concrete instance of the predicate with deficiency four.",
+      "quantifiers": "A finite set must exist for the supplied pair and deficiency, and every member of that set must be prime and strictly larger than the lower index.",
+      "scope_and_credit": "On printed page 358 Erdős credits the deficiency definition jointly to himself and Selfridge. The subsequent proportional question appears in the article authored by Erdős.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the selected threshold the target already requires the bound. Equality with the tolerance times the lower index is allowed, since the source asks whether strict exceedances can occur infinitely often.",
+      "clause": "finite-exceptional-pairs",
+      "conclusion": "A finite exceptional set gives a threshold above every exceptional lower index, or any threshold if the set is empty. Conversely, a threshold confines exceptions to finitely many lower indices, each with finitely many positive-deficiency pairs.",
+      "definitions": "An exceptional pair has a defined deficiency strictly greater than the tolerance times the lower index. The unique cardinality deficit makes the object counted a pair of indices.",
+      "dependencies": "For a fixed positive lower index, the absence of primes at or below that index in the quotient means the small-prime part of each numerator factor divides the lower index factorial. Once every numerator factor exceeds that factorial, each therefore contributes a prime above the lower index. Squarefreeness makes those primes distinct, so a positive deficiency can occur only for finitely many upper indices.",
+      "hypotheses": "Only admissible pairs with the exact distinct large-prime factorization enter the exceptional set. For each fixed lower index there are finitely many pairs of positive deficiency, as stated in the preceding lines on printed page 358.",
+      "nonvacuity": "At tolerance one quarter, the source’s pair with lower index eleven and deficiency four is an exceptional pair. An individual exception contributes to the finite set allowed by the question.",
+      "quantifiers": "The positive real tolerance is universally quantified. For each choice of tolerance, finiteness of the exceptional pairs is equivalent to a lower index threshold independent of the upper index and the deficiency.",
+      "scope_and_credit": "Erdős discusses proportional exceptions after the separate question about all positive deficiencies. Global finiteness of positive deficiencies would imply finiteness at each fixed positive tolerance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak comparison gives the same uniform little-oh assertion as a strict tolerance convention, since one can apply the weak bound with half of any given positive tolerance. The ratio is defined because the lower index is positive.",
+      "clause": "uniform-threshold",
+      "conclusion": "The real cast of the deficiency is at most the tolerance times the real cast of the lower index. Since the lower index is positive, this is equivalent to the uniform bound on the deficiency ratio.",
+      "definitions": "The manuscript’s little-oh relation refers to the deficiency divided by the positive lower index. Having one threshold for all eligible upper indices gives uniform convergence of this ratio to zero.",
+      "dependencies": "Only the target’s natural number and real arithmetic and its definition of deficiency enter the uniform threshold statement. The source’s fixed-fraction bound and conditional growth argument remain partial evidence for this question.",
+      "hypotheses": "For every lower index at or above the threshold, the upper index must meet the binomial range and the given deficiency must arise from the exact factorization. All such indices and deficiencies are covered.",
+      "nonvacuity": "The paper gives a positive-deficiency instance in the specified factorization domain. For a lower index or pair with no such factorization, the bound is conditional exactly as in the original deficiency formulation.",
+      "quantifiers": "In Lean the universal positive real tolerance comes first, followed by an existential natural threshold, then universal quantifiers for the lower index, upper index, and nonnegative deficiency.",
+      "scope_and_credit": "The second half of the printed page 358 paragraph contains this question and Erdős’s partial discussion. The conjectural growth of the least eligible upper index is identified separately there and revisited on printed page 359.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "127a31ee6d8dddf14c0474abc89ec922dbc0ce95d726c18f2dd08c41ff766ac4",
+  "repository": "lean4human/L4H-20261211-232703-35B0-ErdosBinomialSublinearDeficiency",
+  "reviewer_operation": "site-review-SezVRmEynM4FwfNs0yqkHDhmhhIUaUFb0zzNyvgMp70",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the full proportional deficiency question in the second half of the paragraph on printed page 358. The first part of the paragraph gives the exact distinct-prime factorization and the fixed lower index finiteness observation. Printed page 357 gives the surrounding binomial index range, also explicit in the related least eligible upper index definition on printed page 359. The target covers every positive real tolerance and all eligible upper indices simultaneously after choosing a threshold for the lower index. The prior question about all positive deficiencies and the separate least-prime-factor growth conjecture have their own statements. The fixed-fraction estimate and the conditional implication in the paragraph leave the unconditional proportional question open in this edition.",
+  "source_digest": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f",
+  "target_id": "proposition"
+}

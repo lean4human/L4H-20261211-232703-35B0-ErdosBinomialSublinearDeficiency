@@ -24,6 +24,30 @@
           "value": "若结论成立，在存在题设素因子分解的范围内，不同素因子数目相对于下标的亏损比例将一致趋零。"
         }
       },
+      "review": {
+        "boundary_cases": "The upper index may equal twice the lower index, and the lower index may equal the threshold. A deficiency of zero satisfies the non-strict bound. If a deficiency equals the tolerance times the lower index, the pair is outside the strict exceptional set.",
+        "correspondence": {
+          "conclusion": "The conclusion is the non-strict bound by the real tolerance times the lower index, simultaneously for all admissible pairs beyond the selected lower index threshold. Its strict complement gives the exceptional pairs in the source.",
+          "correspondence": "The source states that each fixed lower index allows only finitely many positive deficiencies. A threshold leaves only finitely many smaller lower indices, each contributing finitely many exceptions. In the opposite direction a finite set of pairs has bounded lower indices, so one plus their maximum is sufficient when it is nonempty.",
+          "definitions": "The deficiency definition on printed page 358 requires the entire binomial coefficient to equal a product of distinct primes above the lower index. A natural number finite set encodes distinctness, and the sum of its cardinality and the deficiency equals the lower index.",
+          "hypotheses": "The binomial coefficient discussion starts on printed page 357 with upper index at least twice the positive lower index. The frozen target restricts to that range and requires the exact prime product before imposing a bound.",
+          "reviewer": "site-review-SezVRmEynM4FwfNs0yqkHDhmhhIUaUFb0zzNyvgMp70",
+          "scope": "The target represents the proportional deficiency question in the second half of the paragraph. The paragraph separately asks about finiteness of all positive deficiencies and gives a conditional implication from an earlier least-prime-factor growth conjecture.",
+          "source_statement": "In the second half of the deficiency paragraph on printed page 358, Erdős considers whether for some positive constant there could be infinitely many pairs whose deficiency strictly exceeds that constant times the lower index. The registered proposition affirms finite exceptions for every positive constant."
+        },
+        "dependencies": "The Lean file uses the Mathlib binomial coefficient, finite sets, natural number primality, and real arithmetic. The equivalence with finite exceptional pairs uses the fixed lower index finiteness observation stated in the source. The uniform bound has no least-prime-factor conjecture hypothesis.",
+        "domains": "The two index constraints make the integer indices natural numbers and the lower index positive. The deficiency is a natural number, and the comparison with the positive real tolerance is made in the real numbers after casting the deficiency and the lower index.",
+        "evidence": {
+          "audit_sha256": "e0a8e6431afc701faa8ae3942c2aee9088efa6fdbf1ba8ca733c30fce9ea54ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "127a31ee6d8dddf14c0474abc89ec922dbc0ce95d726c18f2dd08c41ff766ac4"
+        },
+        "nonvacuity": "The example on printed page 358 with upper index forty-seven and lower index eleven has seven distinct prime factors above eleven and deficiency four. The number of factors also makes the deficiency unique for each admissible pair.",
+        "preparer": "site-publication-8f42b3fb6d995ab670bd4c37f5c1af80185ab788",
+        "reviewer": "site-review-SezVRmEynM4FwfNs0yqkHDhmhhIUaUFb0zzNyvgMp70",
+        "source_sha256": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f",
+        "target_digest": "e834fbf2520dd14853ddad2b7303c21875806875d1d3e17df22fe222a281bf66"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "8f42b3fb6d995ab670bd4c37f5c1af80185ab788",
         "sha256": "35ea5d39fd9ddbfafc15fd6d106fa91e68d57f73617559f9d05b09a30c3e286f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e834fbf2520dd14853ddad2b7303c21875806875d1d3e17df22fe222a281bf66"
     }
   }
